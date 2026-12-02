@@ -47,20 +47,36 @@ html.quiet .armed-reveal{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.armed-reveal{opacity:1;transform:none}}
 .query-demo input{padding:9px 11px;background:#1a1520;color:inherit;border:1px solid #786881;border-radius:8px;font:inherit;width:100%}
 .query-demo output{overflow-wrap:anywhere}
+
+.still-life{margin:0;min-width:0}
+.light-stage{--preset-x:20%;--preset-y:31%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.13;border:1px solid #73576c;border-radius:48% 48% 16% 16%/45% 45% 16% 16%;background:radial-gradient(ellipse at var(--light-x,var(--preset-x)) var(--light-y,var(--preset-y)),#c58483,#744c68 34%,#302638 72%)}
+.light-stage[data-light=front]{--preset-x:49%;--preset-y:20%}
+.light-stage i{display:block;position:absolute}
+.shadow{width:75%;height:20%;left:13%;top:67%;background:#261326;border-radius:50%;filter:blur(19px)}
+.saucer{width:74%;height:24%;left:13%;top:61%;border-radius:50%;background:radial-gradient(ellipse at 48% 37%,#7c5265 25%,#cb9095 53%,#ffd1bc 66%,#955971 74%)}
+.handle{width:25%;height:24%;left:60%;top:43%;border:clamp(7px,1.4vw,16px) solid #d59b9d;border-radius:50%;box-shadow:inset 0 0 10px #512d45}
+.vessel{width:52%;height:38%;left:21%;top:37%;border-radius:12% 12% 43% 43%/13% 13% 68% 68%;background:radial-gradient(ellipse at var(--light-x,var(--preset-x)) var(--light-y,var(--preset-y)),#ffe2cb,#e9a6a4 45%,#955671 95%);box-shadow:inset 0 -12px 20px #77394665}
+.coffee{width:52%;height:21%;left:21%;top:27%;border-radius:50%;border:clamp(4px,.75vw,9px) solid #f9ccb4;background:radial-gradient(ellipse at 46% 37%,#a56251,#62353b 65%,#452439)}
+.light-caption{padding:14px 0 0}.light-caption h2{font:650 1.15rem/1.3 system-ui;margin:0 0 5px;letter-spacing:normal}.light-caption p{margin-bottom:9px}.hint{font-size:.875rem;margin-top:8px}.light-controls{--tone:#ffb7a3}
+@media (hover:none){.hint{display:none}}
+.search-mock{margin-top:13px;border:1px solid #6b5b71;border-radius:12px;padding:12px;background:#282135}
+.search-mock label{display:block;margin-bottom:4px}.search-mock input{width:100%;font:inherit;color:inherit;background:#1a1520;padding:7px 10px;border:1px solid #786881;border-radius:8px}.search-mock p{margin:9px 0 0}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
-<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
-<div class="thinking" aria-labelledby="thinking-title">
-  <p class="eyebrow">Один экран, три вопроса</p>
-  <h3 id="thinking-title">Что меняется при нажатии?</h3>
-  <p class="muted">Попробуй на примере одного параметра в адресе. Выбери, что хочется понять первым.</p>
-  <div class="thinking-branches" role="group" aria-label="Что прояснить">
-    <button type="button" data-thinking="meaning" aria-controls="thinking-result">Что я вижу?</button>
-    <button type="button" data-thinking="screen" aria-controls="thinking-result">Что я могу сделать?</button>
-    <button type="button" data-thinking="step" aria-controls="thinking-result">Как это проверить?</button>
+<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br><em>Внимание<br>к деталям.</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
+<figure class="still-life">
+  <div class="light-stage" id="light-stage" data-light="side" aria-hidden="true">
+    <i class="shadow"></i><i class="saucer"></i><i class="handle"></i><i class="vessel"></i><i class="coffee"></i>
   </div>
-  <div id="thinking-result" class="thinking-result" aria-live="polite"></div>
-</div></section>
+  <figcaption class="light-caption">
+    <div><h2>Свет и фактура</h2><p id="light-description" aria-live="polite">Боковой свет показывает изгиб фарфора.</p></div>
+    <div class="row light-controls" role="group" aria-label="Освещение">
+      <button type="button" data-light-mode="side" aria-pressed="true">Боковой</button>
+      <button type="button" data-light-mode="front" aria-pressed="false">Прямой</button>
+    </div>
+    <p class="muted hint">На компьютере можно направлять свет курсором.</p>
+  </figcaption>
+</figure></section>
 <aside class="interlude" aria-label="Как Рина смотрит на интерфейс">
   <div class="wrap interlude-inner"><p class="interlude-label" data-reveal>Когда объяснение слишком общее</p><p class="interlude-title" data-reveal>Хочется увидеть <em>сам экран.</em></p><p class="interlude-note" data-reveal>У словаря появился разбор адреса по частям. Одно нажатие показывает, за что отвечает выбранный фрагмент.</p></div>
 </aside>
@@ -93,7 +109,7 @@ html.quiet .armed-reveal{opacity:1;transform:none}
 <p>Явные состояния, промежуточные шаги и возможность открыть одну тему за раз — решения, которые опираются на эти наблюдения о Рине.</p></div></details>
 </div></div></section></main>
 <footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
-<template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Нажми на части адреса и переключи точку зрения.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query">?q=таймер</button></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
+<template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Выбери часть адреса и посмотри, что видно на самом экране. Затем измени запрос.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query" id="query-part">?q=таймер</button></div><div class="search-mock"><label for="demo-query">Поиск по словарю</label><input id="demo-query" value="таймер"><p id="demo-results" aria-live="polite"></p></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
 
 <template id="game"><h3 id="case-title">Что получится из двух чашек?</h3><p>На поле две чашки первого уровня. Соедини их.</p><div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При проверке «Чаепития» из пары одинаковых чашек появились чашки сразу трёх уровней. Рина описала ожидаемое состояние до одной детали: на поле должна остаться одна чашка второго уровня.</p></details></template>
 <script>
@@ -107,31 +123,28 @@ function quiet(value) {
 }
 quiet(preference.matches);
 $('#quiet').onclick = () => quiet(!document.documentElement.classList.contains('quiet'));
-const prompts = all('[data-thinking]');
-const examples = {
-  meaning: '<p><strong>?q=чай</strong> — в адресе записано, что человек ищет чай. Поэтому по одной ссылке можно сразу открыть нужный поиск.</p>',
-  screen: '<div class="query-demo"><label for="hero-query">Поменяй слово в поиске.</label><input id="hero-query" type="text" value="чай"><output id="hero-address" for="hero-query">/terms?q=чай</output></div>',
-  step: '<ol class="check-steps"><li>В поиске написано «чай».</li><li>Замени слово на «лёд».</li><li>В адресе изменится значение после <code>q=</code>.</li></ol><button class="try-query" type="button">Проверить на примере</button>'
+const stage = $('#light-stage');
+const lightControls = all('[data-light-mode]');
+lightControls.forEach(button => button.onclick = () => {
+  const side = button.dataset.lightMode === 'side';
+  setPressed(lightControls, button);
+  stage.dataset.light = button.dataset.lightMode;
+  stage.style.removeProperty('--light-x');
+  stage.style.removeProperty('--light-y');
+  $('#light-description').textContent = side
+    ? 'Боковой свет показывает изгиб фарфора.'
+    : 'В прямом свете цвет чашки выглядит ровнее, тень мягче.';
+});
+stage.onpointermove = event => {
+  if (event.pointerType !== 'mouse' || preference.matches || document.documentElement.classList.contains('quiet')) return;
+  const frame = stage.getBoundingClientRect();
+  stage.style.setProperty('--light-x', ((event.clientX - frame.left) / frame.width * 100) + '%');
+  stage.style.setProperty('--light-y', ((event.clientY - frame.top) / frame.height * 100) + '%');
 };
-function explain(button) {
-  setPressed(prompts, button);
-  const result = $('#thinking-result');
-  result.innerHTML = '<div class="swap">' + examples[button.dataset.thinking] + '</div>';
-  const tryQuery = $('.try-query');
-  if (tryQuery) tryQuery.onclick = () => {
-    explain(prompts[1]);
-    $('#hero-query').focus();
-  };
-  const query = $('#hero-query');
-  if (query) {
-    query.oninput = () => {
-      const value = query.value.trim();
-      $('#hero-address').textContent = value ? '/terms?q=' + value : '/terms';
-    };
-  }
-}
-prompts.forEach(button => button.onclick = () => explain(button));
-explain(prompts[0]);
+stage.onpointerleave = () => {
+  stage.style.removeProperty('--light-x');
+  stage.style.removeProperty('--light-y');
+};
 const explanations = {
   user: {domain:'Узнаёшь, на каком сайте находишься.', path:'Открываешь раздел терминов.', query:'Видишь результаты поиска по слову «таймер».'},
   dev: {domain:'slovar.example — имя хоста, к которому обращается браузер.', path:'/terms — путь, по которому сайт открывает раздел.', query:'q — имя параметра поиска. «таймер» — его значение.'}
@@ -140,15 +153,24 @@ const setup = {
   url(output) {
     const parts = all('[data-part]');
     const views = all('[data-view]');
+    const query = $('#demo-query');
+    const terms = ['Таймер', 'Интервал', 'Параметр запроса', 'Адрес страницы'];
     let part = parts[2];
     let view = views[0];
     function render() {
       setPressed(parts, part);
       setPressed(views, view);
-      output.textContent = explanations[view.dataset.view][part.dataset.part];
+      const value = query.value.trim();
+      $('#query-part').textContent = '?q=' + value;
+      const results = terms.filter(term => term.toLowerCase().includes(value.toLowerCase()));
+      $('#demo-results').textContent = results.length ? results.join(' · ') : 'Совпадений нет';
+      output.textContent = part.dataset.part === 'query'
+        ? (view.dataset.view === 'user' ? 'На экране слова, совпавшие с запросом.' : 'Параметр q передаёт значение поиска: ' + (value || 'пусто') + '.')
+        : explanations[view.dataset.view][part.dataset.part];
     }
     parts.forEach(button => button.onclick = () => { part = button; render(); });
     views.forEach(button => button.onclick = () => { view = button; render(); });
+    query.oninput = () => { part = parts[2]; render(); };
     render();
   },
   game(output) {
