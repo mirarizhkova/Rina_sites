@@ -10,9 +10,9 @@
 .thinking-result{border-top:1px solid #695970;padding-top:13px;min-height:110px}
 .thinking-result p:last-child{margin-bottom:0}
 .thinking-result strong{color:#d9c3ff}
-.mini-player{border:1px solid #786881;border-radius:12px;padding:10px;display:grid;gap:6px}
-.mini-player input{width:100%;accent-color:#bae3c2}
-.mini-player output{color:#bae3c2;font-variant-numeric:tabular-nums}
+.query-demo{border:1px solid #786881;border-radius:12px;padding:10px;display:grid;gap:6px}
+.query-demo input{width:100%;accent-color:#bae3c2}
+.query-demo output{color:#bae3c2;font-variant-numeric:tabular-nums}
 
 .field-notes{display:grid;gap:12px;border-left:1px solid #6b5b71;padding-left:22px;margin-top:27px}
 .field-notes details{position:relative;border:1px solid #514554;border-left:3px solid var(--tone);background:#241e29;border-radius:12px;padding:0}
@@ -31,14 +31,14 @@
 .track-preview{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-bottom:12px}
 .track-preview p{margin:0;color:#e3d6e2}
 .album{height:52px;border-radius:12px;background:radial-gradient(circle at 54% 37%,#fad39e 0 15%,transparent 16%),linear-gradient(145deg,#8a586c,#372749 70%)}
-.check-steps{padding-left:22px;margin:0 0 11px}.try-position{margin-top:8px}
+.check-steps{padding-left:22px;margin:0 0 11px}.try-query{margin-top:8px}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
 <main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
 <div class="thinking" aria-labelledby="thinking-title">
   <p class="eyebrow">Один экран, три вопроса</p>
-  <h3 id="thinking-title">Что происходит с треком?</h3>
-  <p class="muted">Это демонстрационный макет для портрета. Выбери, что хочется понять первым.</p>
+  <h3 id="thinking-title">Что меняется при нажатии?</h3>
+  <p class="muted">Попробуй на примере одного параметра в адресе. Выбери, что хочется понять первым.</p>
   <div class="thinking-branches" role="group" aria-label="Что прояснить">
     <button type="button" data-thinking="meaning" aria-controls="thinking-result">Что я вижу?</button>
     <button type="button" data-thinking="screen" aria-controls="thinking-result">Что я могу сделать?</button>
@@ -46,8 +46,8 @@
   </div>
   <div id="thinking-result" class="thinking-result" aria-live="polite"></div>
 </div></section>
-<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Три примера из её обсуждений и проверок интерфейсов. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
-<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="music" style="--tone:#bae3c2" aria-controls="panel">Тест плеера · увидеть состояние</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
+<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Два примера из её обсуждений интерфейсов. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
+<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
 <section class="section" id="about"><div class="wrap">
 <p class="eyebrow">О Рине</p><h2>Что Рина замечает</h2>
 <p class="muted">У одного кадра, предмета или места много свойств. Выбери, за каким из них проследить.</p>
@@ -63,7 +63,7 @@
 <dl><div><dt>Столкновение</dt><dd>Звук помогает почувствовать материал и момент удара.</dd></div><div><dt>Выбор позиции</dt><dd>Положение и так видно на экране. Шорох добавлял лишний сигнал.</dd></div></dl></div></details>
 <details style="--tone:#d9c3ff"><summary>Устройство в руках</summary>
 <div class="note-body"><p>Рина примеряет интерфейс к руке, экрану и привычному жесту. На телефоне ей важно всё проверить тапом. На iPad она спрашивает, что реально изменится при работе с курсором, горячими клавишами или Apple Pencil.</p>
-<dl><div><dt>Внешний экран Z Flip</dt><dd>Тап по шкале позволяет перемотать трек внутри виджета.</dd></div><div><dt>Рисование на iPad</dt><dd>Наклон и вращение пера она пыталась представить как конкретные движения руки, чтобы понять, какой след оставит кисть.</dd></div></dl></div></details>
+<dl><div><dt>Рисование на iPad</dt><dd>Наклон и вращение пера она пыталась представить как конкретные движения руки, чтобы понять, какой след оставит кисть.</dd></div></dl></div></details>
 <details style="--tone:#f7d99d"><summary>Город, прогулка и любимые детали</summary>
 <div class="note-body"><p>В поездках Рина выбирает места, которые хочется рассматривать и фотографировать. В её ориентирах — венские улицы, черепичные крыши, готика и «пряничные домики». Для короткой поездки важны ещё кофейня, красивый маршрут и понятное время возвращения.</p>
 <p>Та же привычка задавать масштаб проявляется в быту: для прогулки ей удобнее цель в километрах, которую можно сравнить со знакомым маршрутом до магазина.</p></div></details>
@@ -73,7 +73,7 @@
 </div></div></section></main>
 <footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
 <template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Нажми на части адреса и переключи точку зрения.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query">?q=таймер</button></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
-<template id="music"><h3 id="case-title">Как понять, что режим включён?</h3><p>Макет для внешнего экрана. Включи перемешивание или тапни по шкале.</p><div class="scene"><label>Позиция в треке <input id="seek" type="range" min="0" max="192" value="36"></label><button id="shuffle" aria-pressed="false">Перемешивание</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При тестировании Flip Music Рина заметила, что по кнопке трудно понять, сработал ли Shuffle. Свайп на внешнем экране мог увести с виджета. Здесь режим виден по подписи и цвету, а позицию можно выбрать одним тапом.</p></details></template>
+
 <template id="game"><h3 id="case-title">Что получится из двух чашек?</h3><p>На поле две чашки первого уровня. Соедини их.</p><div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При проверке «Чаепития» из пары одинаковых чашек появились чашки сразу трёх уровней. Рина описала ожидаемое состояние до одной детали: на поле должна остаться одна чашка второго уровня.</p></details></template>
 <script>
 const $ = selector => document.querySelector(selector);
@@ -88,24 +88,24 @@ quiet(preference.matches);
 $('#quiet').onclick = () => quiet(!document.documentElement.classList.contains('quiet'));
 const prompts = all('[data-thinking]');
 const examples = {
-  meaning: '<div class="track-preview"><div class="album" aria-hidden="true"></div><div><strong>Тихий вечер</strong><p>Пауза · 0:36 / 3:12</p></div></div><p>По обложке и названию узнаёшь трек. По подписи видно, что он на паузе и где остановился.</p>',
-  screen: '<div class="mini-player"><label for="hero-position">Тапни по шкале, чтобы выбрать момент.</label><input id="hero-position" type="range" min="0" max="192" value="36"><output id="hero-time" for="hero-position">0:36 / 3:12 · Пауза</output></div>',
-  step: '<ol class="check-steps"><li>Трек на паузе в 0:36.</li><li>Тапни примерно в середину шкалы.</li><li>Время станет около 1:36. Трек останется на паузе.</li></ol><p>Если время осталось прежним, у тебя есть точное описание сбоя.</p><button class="try-position" type="button">Проверить на шкале</button>'
+  meaning: '<p><strong>?q=чай</strong> — в адресе записано, что человек ищет чай. Поэтому по одной ссылке можно сразу открыть нужный поиск.</p>',
+  screen: '<div class="query-demo"><label for="hero-query">Поменяй слово в поиске.</label><input id="hero-query" type="text" value="чай"><output id="hero-address" for="hero-query">/terms?q=чай</output></div>',
+  step: '<ol class="check-steps"><li>В поиске написано «чай».</li><li>Замени слово на «лёд».</li><li>В адресе изменится значение после <code>q=</code>.</li></ol><button class="try-query" type="button">Проверить на примере</button>'
 };
 function explain(button) {
   setPressed(prompts, button);
   const result = $('#thinking-result');
   result.innerHTML = '<div class="swap">' + examples[button.dataset.thinking] + '</div>';
-  const tryPosition = $('.try-position');
-  if (tryPosition) tryPosition.onclick = () => {
+  const tryQuery = $('.try-query');
+  if (tryQuery) tryQuery.onclick = () => {
     explain(prompts[1]);
-    $('#hero-position').focus();
+    $('#hero-query').focus();
   };
-  const position = $('#hero-position');
-  if (position) {
-    position.oninput = () => {
-      const seconds = Number(position.value);
-      $('#hero-time').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' / 3:12 · Пауза';
+  const query = $('#hero-query');
+  if (query) {
+    query.oninput = () => {
+      const value = query.value.trim();
+      $('#hero-address').textContent = value ? '/terms?q=' + value : '/terms';
     };
   }
 }
@@ -128,21 +128,6 @@ const setup = {
     }
     parts.forEach(button => button.onclick = () => { part = button; render(); });
     views.forEach(button => button.onclick = () => { view = button; render(); });
-    render();
-  },
-  music(output) {
-    const seek = $('#seek');
-    const shuffle = $('#shuffle');
-    let active = false;
-    function render() {
-      const seconds = Number(seek.value);
-      const time = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
-      seek.setAttribute('aria-valuetext', time + ' из 3:12');
-      shuffle.setAttribute('aria-pressed', active);
-      output.textContent = time + ' / 3:12 · Перемешивание ' + (active ? 'включено' : 'выключено');
-    }
-    seek.oninput = render;
-    shuffle.onclick = () => { active = !active; render(); };
     render();
   },
   game(output) {
