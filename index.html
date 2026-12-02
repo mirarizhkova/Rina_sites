@@ -13,9 +13,23 @@
 .mini-player{border:1px solid #786881;border-radius:12px;padding:10px;display:grid;gap:6px}
 .mini-player input{width:100%;accent-color:#bae3c2}
 .mini-player output{color:#bae3c2;font-variant-numeric:tabular-nums}
+
+.field-notes{display:grid;gap:12px;border-left:1px solid #6b5b71;padding-left:22px;margin-top:27px}
+.field-notes details{position:relative;border:1px solid #514554;border-left:3px solid var(--tone);background:#241e29;border-radius:12px;padding:0}
+.field-notes details:before{content:"";position:absolute;top:24px;right:100%;width:24px;border-top:1px solid #6b5b71}
+.field-notes summary{padding:10px 15px;font-size:1.13rem;font-weight:650}
+.note-body{padding:0 15px 15px;max-width:760px;color:#e3d6e2}
+.note-body dl{margin:12px 0 0;display:grid;gap:7px}.note-body dl div{display:grid;grid-template-columns:minmax(115px,.45fr) 1fr;gap:12px;border-top:1px solid #544753;padding-top:7px}.note-body dd{margin:0}.note-body dt{color:var(--tone)}
+.angle-view{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:19px;border:1px solid #655264;border-radius:14px;padding:12px}
+.burger{position:relative;height:100px;display:grid;align-content:center;justify-items:center;isolation:isolate}
+.burger i{display:block;width:94px;height:13px;border-radius:12px;background:#a45a39;transition:opacity .25s,transform .25s}
+.burger i:first-child{height:30px;border-radius:55px 55px 8px 8px;background:linear-gradient(#f4c278,#bd743f);z-index:1}
+.burger i:nth-child(2){height:8px;background:#8cb66c}.burger i:nth-child(3){background:#674237}.burger i:last-child{background:#d79559}
+.burger.top i:not(:first-child){opacity:0}.burger.top i:first-child{transform:translateY(17px) scale(.8,2.4);border-radius:50%}
+@media(max-width:500px){.angle-view,.note-body dl div{grid-template-columns:1fr}.burger{height:80px}}
 </style>
-<header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">О Рине</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
-<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">От коммерческих кадров с едой до маленьких игр. Рина разбирается в сложном через конкретный экран, одно действие и видимый результат. Здесь можно попробовать этот способ.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
+<header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
+<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина делает кадры, замечает, как звучат и ощущаются вещи, и разбирает непонятное по шагам. В этом портрете можно менять ракурс, исследовать её визуальные ориентиры и попробовать интерфейсы, которые она проверяла.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
 <div class="thinking" aria-labelledby="thinking-title">
   <p class="eyebrow">Когда объяснение не складывается</p>
   <h3 id="thinking-title">«Нужно отладить сайт»</h3>
@@ -29,7 +43,29 @@
 </div></section>
 <section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Три ситуации из проектов Рины. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
 <div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="music" style="--tone:#bae3c2" aria-controls="panel">Flip Music · увидеть состояние</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
-<section class="section" id="about"><div class="wrap"><p class="eyebrow">О Рине</p><h2>Кадр, устройство, вопрос</h2><div class="cards"><article style="--tone:#ffb7a3"><h3>Как собирает кадр</h3><p>Коммерческие визуалы еды, ретушь, мягкое матовое 3D. В кадре с бургером ракурс решает, увидим ли мы начинку. В «Чаепитии» размер чашки подсказывает её уровень.</p></article><article style="--tone:#bae3c2"><h3>Где проверяет интерфейс</h3><p>На телефоне, iPad и внешнем экране раскладушки. Один жест может перематывать трек на полном экране и уводить с виджета на маленьком.</p></article><article style="--tone:#d9c3ff"><h3>Как распутывает сложное</h3><p>Сначала нужен пример, близкий к реальному экрану. Дальше — одна ветка за раз, понятный промежуточный шаг и возможность проверить, что именно поменялось.</p></article></div></div></section></main>
+<section class="section" id="about"><div class="wrap">
+<p class="eyebrow">О Рине</p><h2>Что Рина замечает</h2>
+<p class="muted">У одного кадра, предмета или места много свойств. Выбери, за каким из них проследить.</p>
+<div class="field-notes">
+<details open style="--tone:#ffb7a3"><summary>Кадр и материал</summary>
+<div class="note-body"><p>Фото и видео, ретушь, 3D для игр и оформление залов — разные места, где Рина работала с изображением. В коммерческих кадрах с едой она разбирает, что меняет ракурс, где нужен блеск и что даёт мягкий матовый материал.</p>
+<div class="angle-view">
+<div class="burger" id="burger" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div><div class="row" role="group" aria-label="Ракурс бургера"><button type="button" data-angle="front" aria-pressed="true">С уровня стола</button><button type="button" data-angle="top" aria-pressed="false">Сверху</button></div><p class="output" id="angle-caption" aria-live="polite">Виден силуэт и слои начинки. По ним считывается состав.</p></div>
+</div></div></details>
+<details style="--tone:#bae3c2"><summary>Звук, масштаб и ощущения</summary>
+<div class="note-body"><p>В «Чаепитии» Рина проверяла размер каждой чашки по соседним уровням. Два тихих звука она оценивала по-разному: удар стекла о лёд просила сделать слышнее, а шорох от скольжения убрать. В разговорах о восприятии она упоминала и синестезию.</p>
+<dl><div><dt>Столкновение</dt><dd>Звук помогает почувствовать материал и момент удара.</dd></div><div><dt>Выбор позиции</dt><dd>Положение и так видно на экране. Шорох добавлял лишний сигнал.</dd></div></dl></div></details>
+<details style="--tone:#d9c3ff"><summary>Устройство в руках</summary>
+<div class="note-body"><p>Рина примеряет интерфейс к руке, экрану и привычному жесту. На телефоне ей важно всё проверить тапом. На iPad она спрашивает, что реально изменится при работе с курсором, горячими клавишами или Apple Pencil.</p>
+<dl><div><dt>Внешний экран Z Flip</dt><dd>Тап по шкале позволяет перемотать трек внутри виджета.</dd></div><div><dt>Рисование на iPad</dt><dd>Наклон и вращение пера она пыталась представить как конкретные движения руки, чтобы понять, какой след оставит кисть.</dd></div></dl></div></details>
+<details style="--tone:#f7d99d"><summary>Город, прогулка и любимые детали</summary>
+<div class="note-body"><p>В поездках Рина выбирает места, которые хочется рассматривать и фотографировать. В её ориентирах — венские улицы, черепичные крыши, готика и «пряничные домики». Для короткой поездки важны ещё кофейня, красивый маршрут и понятное время возвращения.</p>
+<p>Та же привычка задавать масштаб проявляется в быту: для прогулки ей удобнее цель в километрах, которую можно сравнить со знакомым маршрутом до магазина.</p></div></details>
+<details style="--tone:#b9daf5"><summary>Конкретика в словах</summary>
+<div class="note-body"><p>В переводе Рина проверяет, можно ли буквально представить действие. Если героиня сидит на спинке дивана, описание должно совпадать с тем, куда она физически может дотянуться. В задачах про дизайн действует тот же вопрос: «Где это видно на экране?»</p>
+<p>Явные состояния, промежуточные шаги и возможность открыть одну тему за раз — решения, которые опираются на эти наблюдения о Рине.</p></div></details>
+</div></div></section></main>
 <footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
 <template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Нажми на части адреса и переключи точку зрения.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query">?q=таймер</button></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
 <template id="music"><h3 id="case-title">Как понять, что режим включён?</h3><p>Макет для внешнего экрана. Включи перемешивание или тапни по шкале.</p><div class="scene"><label>Позиция в треке <input id="seek" type="range" min="0" max="192" value="36"></label><button id="shuffle" aria-pressed="false">Перемешивание</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>В Flip Music оставалось непонятно, сработал ли Shuffle. Свайп на внешнем экране мог увести с виджета. Здесь режим виден по подписи и цвету, а позицию можно выбрать одним тапом.</p></details></template>
@@ -129,6 +165,15 @@ function openCase(button) {
   panel.replaceChildren(content);
   setup[kind]($('.output'));
 }
+const angles = all('[data-angle]');
+angles.forEach(button => button.onclick = () => {
+  setPressed(angles, button);
+  const top = button.dataset.angle === 'top';
+  $('#burger').classList.toggle('top', top);
+  $('#angle-caption').textContent = top
+    ? 'Верхняя булочка закрывает начинку. Хорошо видны форма и поверхность.'
+    : 'Виден силуэт и слои начинки. По ним считывается состав.';
+});
 branches.forEach(button => button.onclick = () => openCase(button));
 openCase(branches[0]);
 </script></html>
