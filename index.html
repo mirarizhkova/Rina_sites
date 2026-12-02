@@ -27,17 +27,22 @@
 .burger i:nth-child(2){height:8px;background:#8cb66c}.burger i:nth-child(3){background:#674237}.burger i:last-child{background:#d79559}
 .burger.top i:not(:first-child){opacity:0}.burger.top i:first-child{transform:translateY(17px) scale(.8,2.4);border-radius:50%}
 @media(max-width:500px){.angle-view,.note-body dl div{grid-template-columns:1fr}.burger{height:80px}}
+
+.track-preview{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.track-preview p{margin:0;color:#e3d6e2}
+.album{height:52px;border-radius:12px;background:radial-gradient(circle at 54% 37%,#fad39e 0 15%,transparent 16%),linear-gradient(145deg,#8a586c,#372749 70%)}
+.check-steps{padding-left:22px;margin:0 0 11px}.try-position{margin-top:8px}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
-<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина делает кадры, замечает, как звучат и ощущаются вещи, и разбирает непонятное по шагам. В этом портрете можно менять ракурс, исследовать её визуальные ориентиры и попробовать интерфейсы, которые она проверяла.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
+<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
 <div class="thinking" aria-labelledby="thinking-title">
-  <p class="eyebrow">Когда объяснение не складывается</p>
-  <h3 id="thinking-title">«Нужно отладить сайт»</h3>
-  <p class="muted">Что именно делать дальше? Выбери, чего тебе сейчас не хватает.</p>
+  <p class="eyebrow">Один экран, три вопроса</p>
+  <h3 id="thinking-title">Что происходит с треком?</h3>
+  <p class="muted">Один и тот же макет плеера можно прочитать тремя способами. Выбери, что хочется понять первым.</p>
   <div class="thinking-branches" role="group" aria-label="Что прояснить">
-    <button type="button" data-thinking="meaning" aria-controls="thinking-result">Что это значит?</button>
-    <button type="button" data-thinking="screen" aria-controls="thinking-result">Где это видно?</button>
-    <button type="button" data-thinking="step" aria-controls="thinking-result">Какой первый шаг?</button>
+    <button type="button" data-thinking="meaning" aria-controls="thinking-result">Что я вижу?</button>
+    <button type="button" data-thinking="screen" aria-controls="thinking-result">Что я могу сделать?</button>
+    <button type="button" data-thinking="step" aria-controls="thinking-result">Как это проверить?</button>
   </div>
   <div id="thinking-result" class="thinking-result" aria-live="polite"></div>
 </div></section>
@@ -83,19 +88,24 @@ quiet(preference.matches);
 $('#quiet').onclick = () => quiet(!document.documentElement.classList.contains('quiet'));
 const prompts = all('[data-thinking]');
 const examples = {
-  meaning: '<p><strong>Отладить</strong> — повторить сбой и найти, из-за чего он происходит. Например, нажимаешь на шкалу плеера, а время трека остаётся прежним.</p>',
-  screen: '<div class="mini-player"><label for="hero-position">Тапни по шкале. Здесь видно, что должно измениться.</label><input id="hero-position" type="range" min="0" max="192" value="36"><output id="hero-time" for="hero-position">0:36 / 3:12</output></div>',
-  step: '<p><strong>Первый шаг.</strong> Нажми в середину шкалы и проверь время. Для трека длиной 3:12 там должно стать примерно 1:36. Если время осталось 0:36, у тебя есть точное описание сбоя.</p>'
+  meaning: '<div class="track-preview"><div class="album" aria-hidden="true"></div><div><strong>Тихий вечер</strong><p>Пауза · 0:36 / 3:12</p></div></div><p>По обложке и названию узнаёшь трек. По подписи видно, что он на паузе и где остановился.</p>',
+  screen: '<div class="mini-player"><label for="hero-position">Тапни по шкале, чтобы выбрать момент.</label><input id="hero-position" type="range" min="0" max="192" value="36"><output id="hero-time" for="hero-position">0:36 / 3:12 · Пауза</output></div>',
+  step: '<ol class="check-steps"><li>Трек на паузе в 0:36.</li><li>Тапни примерно в середину шкалы.</li><li>Время станет около 1:36. Трек останется на паузе.</li></ol><p>Если время осталось прежним, у тебя есть точное описание сбоя.</p><button class="try-position" type="button">Проверить на шкале</button>'
 };
 function explain(button) {
   setPressed(prompts, button);
   const result = $('#thinking-result');
   result.innerHTML = '<div class="swap">' + examples[button.dataset.thinking] + '</div>';
+  const tryPosition = $('.try-position');
+  if (tryPosition) tryPosition.onclick = () => {
+    explain(prompts[1]);
+    $('#hero-position').focus();
+  };
   const position = $('#hero-position');
   if (position) {
     position.oninput = () => {
       const seconds = Number(position.value);
-      $('#hero-time').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' / 3:12';
+      $('#hero-time').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' / 3:12 · Пауза';
     };
   }
 }
