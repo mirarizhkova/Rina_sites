@@ -1,0 +1,98 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рина · Что будет, если нажать?</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#17141c;color:#f9f0e9;font:16px/1.6 system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer;background:#201b26;border:1px solid #6b5b71;border-radius:12px;padding:9px 14px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #b5e8c1;outline-offset:4px}button[aria-pressed=true],.action{background:var(--tone,#ffb7a3);color:#241920;border-color:transparent;font-weight:650}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header,section+section,footer{border-top:1px solid #4d414e}.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px;flex-wrap:wrap;padding-block:10px}.brand{font:28px Georgia,serif;text-decoration:none}nav{display:flex;gap:24px}.hero{display:grid;grid-template-columns:1fr .95fr;gap:7%;align-items:center;padding-block:clamp(50px,9vw,116px)}h1,h2{font:400 clamp(3.2rem,7.8vw,7.2rem)/.97 Georgia,serif;letter-spacing:-.06em;margin:12px 0 23px}h2{font-size:clamp(2.7rem,6vw,5.25rem)}em,.eyebrow{color:#ffb7a3}.eyebrow{font-size:.875rem;letter-spacing:.045em}p{margin:0 0 19px}.muted{color:#d2c4d2;max-width:60ch}.action{display:inline-block;text-decoration:none;border-radius:40px;padding:11px 20px}.figure{margin:0}.stage{aspect-ratio:1.04;position:relative;overflow:hidden;border:1px solid #815a73;border-radius:48% 48% 18% 18% / 44% 44% 16% 16%;background:radial-gradient(ellipse at 50% 62%,#9f5d76,#5a3856 47%,#2b2538 76%)}.stage:before{content:"";position:absolute;inset:8%;border:1px solid #ffd1d543;border-radius:inherit}.stage i{position:absolute;display:block;transition:filter .55s,transform .55s}.stage.cool i{filter:hue-rotate(42deg) saturate(.72);transform:translateY(-5px)}.plate{width:73%;height:25%;left:13%;top:61%;border-radius:50%;background:radial-gradient(ellipse at 44% 36%,#753c5a 25%,#c88b9b 50%,#f5c1bb 66%,#99536b 74%);box-shadow:0 20px 34px #2b122cbc}.handle{width:24%;height:24%;left:62%;top:43%;border:clamp(8px,1.8vw,20px) solid #d392a0;border-radius:50%;box-shadow:inset 0 0 10px #331e36}.cup{width:49%;height:39%;left:23%;top:36%;border-radius:13% 13% 43% 43% / 12% 12% 66% 66%;background:linear-gradient(112deg,#bb7e94,#fde0cb 32%,#f1afaa 62%,#8c4f72);box-shadow:inset 0 -12px 19px #60264866,0 12px 18px #3a183a70}.tea{width:49%;height:20%;top:26%;left:23%;border-radius:50%;background:radial-gradient(ellipse at 45% 37%,#a35346,#693032 49%,#462031 70%);border:clamp(3px,.7vw,8px) solid #ffdbbd}figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px}.section{padding-block:clamp(48px,8vw,92px)}.lab{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}.branches{display:grid;align-content:start;gap:9px;border-left:1px solid #716279;padding-left:17px}.branches button{text-align:left;position:relative}.branches button:before{content:"";position:absolute;top:50%;right:100%;width:18px;border-top:1px solid #716279}.panel{padding:clamp(16px,4vw,36px);border:1px solid #62536b;background:#24202d;border-radius:23px;min-height:330px}.panel[data-kind=music]{background:#222a25}.panel[data-kind=game]{background:#302426}h3{margin:0 0 8px;font-size:1.5rem;line-height:1.25}.scene{border:1px solid #ffffff3b;background:#151219a0;padding:15px;border-radius:14px;margin:17px 0}.row{display:flex;flex-wrap:wrap;gap:7px}.output{color:var(--tone);min-height:3em;margin:11px 0 0}.scene input{width:100%;accent-color:var(--tone)}details{border-top:1px solid #ffffff32;padding-top:12px}summary{cursor:pointer;color:var(--tone)}details p{margin:12px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cards article{padding:19px;border-top:3px solid var(--tone);background:#231e29;border-radius:4px 4px 15px 15px}.cards h3{color:var(--tone);font-size:1.18rem}.cards p{margin:0;color:#d2c4d2}.tokens{height:56px;display:flex;align-items:center;gap:8px;margin-bottom:12px}.token{width:39px;height:39px;display:grid;place-items:center;background:#ffc4b3;color:#4b2632;border-radius:8px 8px 16px 16px;font-weight:750}.token.big{width:52px;height:52px;animation:enter .35s ease-out both}.swap{animation:enter .28s ease-out both}@keyframes enter{from{opacity:.55;transform:translateY(7px)}}footer{padding-block:22px;color:#cbbccb}@media(max-width:720px){.hero,.lab,.cards{grid-template-columns:1fr}.figure{width:min(100%,460px);margin:auto}nav{order:3;width:100%}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html.quiet *,html.quiet *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+</style>
+<header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">О Рине</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
+<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">От коммерческих кадров с едой до маленьких игр. Рина замечает момент, когда человек нажал кнопку и ждёт, что интерфейс ответит.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
+<figure class="figure"><div class="stage" id="stage" role="img" aria-label="Фарфоровая чашка чая в тёплом свете"><i class="plate"></i><i class="handle"></i><i class="cup"></i><i class="tea"></i></div><figcaption><span>Фарфор и свет · <span id="lighting" aria-live="polite">тёплый</span></span><button id="light" aria-pressed="false">Холодный свет</button></figcaption></figure></section>
+<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Три ситуации из проектов Рины. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
+<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="music" style="--tone:#bae3c2" aria-controls="panel">Flip Music · увидеть состояние</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
+<section class="section" id="about"><div class="wrap"><p class="eyebrow">О Рине</p><h2>Кадр, устройство, вопрос</h2><div class="cards"><article style="--tone:#ffb7a3"><h3>Как собирает кадр</h3><p>Коммерческие визуалы еды, ретушь, мягкое матовое 3D. В кадре с бургером ракурс решает, увидим ли мы начинку. В «Чаепитии» размер чашки подсказывает её уровень.</p></article><article style="--tone:#bae3c2"><h3>Где проверяет интерфейс</h3><p>На телефоне, iPad и внешнем экране раскладушки. Один жест может перематывать трек на полном экране и уводить с виджета на маленьком.</p></article><article style="--tone:#d9c3ff"><h3>Как распутывает сложное</h3><p>Берёт один пример, меняет одну вещь и смотрит, что получилось. Помогают явные состояния, промежуточный шаг и подробности, которые можно раскрыть в своём темпе.</p></article></div></div></section></main>
+<footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
+<template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Нажми на части адреса и переключи точку зрения.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query">?q=таймер</button></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
+<template id="music"><h3 id="case-title">Как понять, что режим включён?</h3><p>Макет для внешнего экрана. Включи перемешивание или тапни по шкале.</p><div class="scene"><label>Позиция в треке <input id="seek" type="range" min="0" max="192" value="36"></label><button id="shuffle" aria-pressed="false">Перемешивание</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>В Flip Music оставалось непонятно, сработал ли Shuffle. Свайп на внешнем экране мог увести с виджета. Здесь режим виден по подписи и цвету, а позицию можно выбрать одним тапом.</p></details></template>
+<template id="game"><h3 id="case-title">Что получится из двух чашек?</h3><p>На поле две чашки первого уровня. Соедини их.</p><div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При проверке «Чаепития» из пары одинаковых чашек появились чашки сразу трёх уровней. Рина описала ожидаемое состояние до одной детали: на поле должна остаться одна чашка второго уровня.</p></details></template>
+<script>
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const setPressed = (buttons, active) => buttons.forEach(button => button.setAttribute('aria-pressed', button === active));
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+function quiet(value) {
+  document.documentElement.classList.toggle('quiet', value);
+  $('#quiet').setAttribute('aria-pressed', value);
+}
+quiet(preference.matches);
+$('#quiet').onclick = () => quiet(!document.documentElement.classList.contains('quiet'));
+$('#light').onclick = () => {
+  const cool = $('#stage').classList.toggle('cool');
+  $('#lighting').textContent = cool ? 'холодный' : 'тёплый';
+  $('#stage').setAttribute('aria-label', cool ? 'Фарфоровая чашка чая в холодном свете' : 'Фарфоровая чашка чая в тёплом свете');
+  $('#light').setAttribute('aria-pressed', cool);
+};
+const explanations = {
+  user: {domain:'Узнаёшь, на каком сайте находишься.', path:'Открываешь раздел терминов.', query:'Видишь результаты поиска по слову «таймер».'},
+  dev: {domain:'slovar.example — имя хоста, к которому обращается браузер.', path:'/terms — путь, по которому сайт открывает раздел.', query:'q — имя параметра поиска. «таймер» — его значение.'}
+};
+const setup = {
+  url(output) {
+    const parts = all('[data-part]');
+    const views = all('[data-view]');
+    let part = parts[2];
+    let view = views[0];
+    function render() {
+      setPressed(parts, part);
+      setPressed(views, view);
+      output.textContent = explanations[view.dataset.view][part.dataset.part];
+    }
+    parts.forEach(button => button.onclick = () => { part = button; render(); });
+    views.forEach(button => button.onclick = () => { view = button; render(); });
+    render();
+  },
+  music(output) {
+    const seek = $('#seek');
+    const shuffle = $('#shuffle');
+    let active = false;
+    function render() {
+      const seconds = Number(seek.value);
+      const time = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+      seek.setAttribute('aria-valuetext', time + ' из 3:12');
+      shuffle.setAttribute('aria-pressed', active);
+      output.textContent = time + ' / 3:12 · Перемешивание ' + (active ? 'включено' : 'выключено');
+    }
+    seek.oninput = render;
+    shuffle.onclick = () => { active = !active; render(); };
+    render();
+  },
+  game(output) {
+    let merged = false;
+    function render() {
+      $('.tokens').replaceChildren(...(merged ? [2] : [1,1]).map(level => {
+        const token = document.createElement('span');
+        token.className = level === 2 ? 'token big' : 'token';
+        token.textContent = level;
+        return token;
+      }));
+      $('#merge').textContent = merged ? 'Сбросить пример' : 'Соединить чашки';
+      output.textContent = merged ? 'На поле одна чашка второго уровня.' : 'На поле две чашки первого уровня.';
+    }
+    $('#merge').onclick = () => { merged = !merged; render(); };
+    render();
+  }
+};
+const branches = all('.branches button');
+function openCase(button) {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  setPressed(branches, button);
+  const kind = button.dataset.kind;
+  const panel = $('#panel');
+  panel.dataset.kind = kind;
+  panel.style.setProperty('--tone', button.style.getPropertyValue('--tone'));
+  const content = document.createElement('div');
+  content.className = 'swap';
+  content.append(document.getElementById(kind).content.cloneNode(true));
+  panel.replaceChildren(content);
+  setup[kind]($('.output'));
+}
+branches.forEach(button => button.onclick = () => openCase(button));
+openCase(branches[0]);
+</script></html>
