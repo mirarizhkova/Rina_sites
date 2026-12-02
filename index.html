@@ -32,6 +32,21 @@
 .track-preview p{margin:0;color:#e3d6e2}
 .album{height:52px;border-radius:12px;background:radial-gradient(circle at 54% 37%,#fad39e 0 15%,transparent 16%),linear-gradient(145deg,#8a586c,#372749 70%)}
 .check-steps{padding-left:22px;margin:0 0 11px}.try-query{margin-top:8px}
+
+.interlude{border-block:1px solid #55465f;background:radial-gradient(ellipse at 87% 90%,#362743,transparent 58%),#211b29}
+.interlude.warm{background:radial-gradient(ellipse at 12% 10%,#492b32,transparent 64%),#261c25}
+.interlude-inner{padding-block:clamp(54px,9vw,112px)}
+.interlude-label{font-size:.875rem;letter-spacing:.055em;color:#d9c3ff}
+.interlude-title{font:400 clamp(2.6rem,6.7vw,6.25rem)/1.02 Georgia,serif;letter-spacing:-.05em;max-width:16ch;margin-bottom:20px}
+.interlude-title em{color:#d9c3ff}
+.warm .interlude-title em,.warm .interlude-label{color:#ffb7a3}
+.interlude-note{max-width:46ch;color:#e3d6e2;margin-bottom:0}
+.armed-reveal{opacity:0;transform:translateY(17px)}
+.armed-reveal.is-visible{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1)}
+html.quiet .armed-reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.armed-reveal{opacity:1;transform:none}}
+.query-demo input{padding:9px 11px;background:#1a1520;color:inherit;border:1px solid #786881;border-radius:8px;font:inherit;width:100%}
+.query-demo output{overflow-wrap:anywhere}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
 <main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br>Что будет,<br><em>если нажать?</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
@@ -46,8 +61,14 @@
   </div>
   <div id="thinking-result" class="thinking-result" aria-live="polite"></div>
 </div></section>
+<aside class="interlude" aria-label="Как Рина смотрит на интерфейс">
+  <div class="wrap interlude-inner"><p class="interlude-label" data-reveal>Когда объяснение слишком общее</p><p class="interlude-title" data-reveal>Хочется увидеть <em>сам экран.</em></p><p class="interlude-note" data-reveal>У словаря появился разбор адреса по частям. Одно нажатие показывает, за что отвечает выбранный фрагмент.</p></div>
+</aside>
 <section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Два примера из её обсуждений интерфейсов. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
 <div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
+<aside class="interlude warm" aria-label="Как Рина смотрит на кадр">
+  <div class="wrap interlude-inner"><p class="interlude-label" data-reveal>Когда меняется точка зрения</p><p class="interlude-title" data-reveal>Тот же предмет.<br><em>Видно другое.</em></p><p class="interlude-note" data-reveal>Ракурс решает, что человек заметит первым. Это можно проверить на кадре с едой.</p></div>
+</aside>
 <section class="section" id="about"><div class="wrap">
 <p class="eyebrow">О Рине</p><h2>Что Рина замечает</h2>
 <p class="muted">У одного кадра, предмета или места много свойств. Выбери, за каким из них проследить.</p>
@@ -171,4 +192,18 @@ angles.forEach(button => button.onclick = () => {
 });
 branches.forEach(button => button.onclick = () => openCase(button));
 openCase(branches[0]);
+if ('IntersectionObserver' in window) {
+  const reveals = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      reveals.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  all('[data-reveal]').forEach(element => {
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+    element.classList.add('armed-reveal');
+    reveals.observe(element);
+  });
+}
 </script></html>
