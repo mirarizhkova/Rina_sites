@@ -38,7 +38,7 @@
 <div class="thinking" aria-labelledby="thinking-title">
   <p class="eyebrow">Один экран, три вопроса</p>
   <h3 id="thinking-title">Что происходит с треком?</h3>
-  <p class="muted">Один и тот же макет плеера можно прочитать тремя способами. Выбери, что хочется понять первым.</p>
+  <p class="muted">Это демонстрационный макет для портрета. Выбери, что хочется понять первым.</p>
   <div class="thinking-branches" role="group" aria-label="Что прояснить">
     <button type="button" data-thinking="meaning" aria-controls="thinking-result">Что я вижу?</button>
     <button type="button" data-thinking="screen" aria-controls="thinking-result">Что я могу сделать?</button>
@@ -46,8 +46,8 @@
   </div>
   <div id="thinking-result" class="thinking-result" aria-live="polite"></div>
 </div></section>
-<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Три ситуации из проектов Рины. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
-<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="music" style="--tone:#bae3c2" aria-controls="panel">Flip Music · увидеть состояние</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
+<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Три примера из её обсуждений и проверок интерфейсов. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
+<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="music" style="--tone:#bae3c2" aria-controls="panel">Тест плеера · увидеть состояние</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
 <section class="section" id="about"><div class="wrap">
 <p class="eyebrow">О Рине</p><h2>Что Рина замечает</h2>
 <p class="muted">У одного кадра, предмета или места много свойств. Выбери, за каким из них проследить.</p>
@@ -73,7 +73,7 @@
 </div></div></section></main>
 <footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
 <template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Нажми на части адреса и переключи точку зрения.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query">?q=таймер</button></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
-<template id="music"><h3 id="case-title">Как понять, что режим включён?</h3><p>Макет для внешнего экрана. Включи перемешивание или тапни по шкале.</p><div class="scene"><label>Позиция в треке <input id="seek" type="range" min="0" max="192" value="36"></label><button id="shuffle" aria-pressed="false">Перемешивание</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>В Flip Music оставалось непонятно, сработал ли Shuffle. Свайп на внешнем экране мог увести с виджета. Здесь режим виден по подписи и цвету, а позицию можно выбрать одним тапом.</p></details></template>
+<template id="music"><h3 id="case-title">Как понять, что режим включён?</h3><p>Макет для внешнего экрана. Включи перемешивание или тапни по шкале.</p><div class="scene"><label>Позиция в треке <input id="seek" type="range" min="0" max="192" value="36"></label><button id="shuffle" aria-pressed="false">Перемешивание</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При тестировании Flip Music Рина заметила, что по кнопке трудно понять, сработал ли Shuffle. Свайп на внешнем экране мог увести с виджета. Здесь режим виден по подписи и цвету, а позицию можно выбрать одним тапом.</p></details></template>
 <template id="game"><h3 id="case-title">Что получится из двух чашек?</h3><p>На поле две чашки первого уровня. Соедини их.</p><div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При проверке «Чаепития» из пары одинаковых чашек появились чашки сразу трёх уровней. Рина описала ожидаемое состояние до одной детали: на поле должна остаться одна чашка второго уровня.</p></details></template>
 <script>
 const $ = selector => document.querySelector(selector);
