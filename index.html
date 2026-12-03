@@ -61,57 +61,68 @@ html.quiet .armed-reveal{opacity:1;transform:none}
 @media (hover:none){.hint{display:none}}
 .search-mock{margin-top:13px;border:1px solid #6b5b71;border-radius:12px;padding:12px;background:#282135}
 .search-mock label{display:block;margin-bottom:4px}.search-mock input{width:100%;font:inherit;color:inherit;background:#1a1520;padding:7px 10px;border:1px solid #786881;border-radius:8px}.search-mock p{margin:9px 0 0}
+/* The drink keeps its original gradient underneath the moving highlight. */
+.coffee::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 24% 33% at var(--light-x,var(--preset-x)) var(--light-y,var(--preset-y)),#ffe0bd48,transparent)}
+.keep{white-space:nowrap}
+.light-caption{display:grid;grid-template-columns:1fr auto;align-items:start;gap:6px 12px}
+.light-caption .hint{grid-column:1/-1}.light-controls{padding:4px;background:#302632;border-radius:16px;border:1px solid #796679}
+.ribbon{height:clamp(32px,5vw,68px)}
+.spread{display:grid;grid-template-columns:.8fr 1.2fr;gap:7%;align-items:center}
+.spread h2{font-size:clamp(2.5rem,5vw,4.9rem)}
+.spread .scene{min-width:0;margin:0;padding:clamp(16px,3vw,38px);background:#282131;border-radius:24px;--tone:#d9c3ff}
+[data-part]{font-family:monospace;max-width:100%;overflow-wrap:anywhere}
+.tea{background:#211a21}.tea .scene{background:#34232b;--tone:#ffc1ac;text-align:center}
+.tokens{position:relative;height:170px;justify-content:center;gap:var(--gap,12%);isolation:isolate}
+.tokens::before{content:"";position:absolute;inset:58% 6% 8%;border-radius:50%;background:radial-gradient(ellipse,#774754,#482f3a 65%,#8b6469 68%,transparent 70%);z-index:-1}
+.token,.token.big{position:relative;width:56px;height:49px;border-radius:8% 8% 44% 44%;background:linear-gradient(105deg,#fbd4bc,#da9396 55%,#93576b);color:#482637;box-shadow:0 8px 8px -7px #160e18}
+.token::before{content:"";position:absolute;top:-4px;width:92%;height:10px;border-radius:50%;background:#69424a;border:2px solid #f2c1ac}
+.token::after{content:"";position:absolute;left:90%;top:8px;width:15px;height:17px;border:4px solid #bb8089;border-radius:40% 60% 60% 40%;z-index:-1}
+.token.big{width:76px;height:65px}
+html.quiet{scroll-behavior:auto}html.quiet .tokens{gap:12%}
+@media(prefers-reduced-motion:reduce){.tokens{gap:12%}}
+@media(max-width:720px){.spread{grid-template-columns:1fr;gap:14px}.hero{gap:26px}.hero h1{font-size:clamp(2.8rem,11vw,4.5rem)}.light-caption{grid-template-columns:1fr}.bar nav{gap:20px}.tokens{height:140px}}
+
+.press{height:clamp(290px,32vw,420px);display:grid;place-items:center;padding:20px;background:#302630;border-radius:18px;border:1px solid #574656}
+.print{position:relative;isolation:isolate;overflow:hidden;background:#dbb9a3;color:#422c39;width:min(100%,470px);aspect-ratio:1.58;max-height:100%;box-shadow:0 8px 22px #140e1950}
+.print[data-format=square]{width:min(100%,255px);aspect-ratio:1}
+.print[data-format=tall]{width:min(100%,176px);aspect-ratio:2/3}
+.edition{position:absolute;top:7%;left:7%;font:650 .59rem system-ui;letter-spacing:.14em}
+.print strong{position:absolute;left:7%;bottom:11%;font:400 clamp(2rem,4.2vw,4.3rem)/.85 Georgia,serif;letter-spacing:-.065em}
+.print[data-format=tall] strong{font-size:2.2rem}.pear{position:absolute;height:88%;top:3%;right:1%;transform:translateX(var(--offset,0%))}
+.print[data-format=tall] .pear{height:70%;top:9%}.shift{display:grid;gap:4px;margin-top:14px;font-size:.88rem;max-width:240px}.shift input{accent-color:#ffb7a3}
+.lab-door{padding-block:22px}.lab-door summary{color:#dac2e8}
 </style>
-<header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#lab">Интерактивы</a><a href="#about">Взгляд и вкус</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
-<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br><em>Внимание<br>к деталям.</em></h1><p class="muted">Рина · дизайнер коммерческих визуалов. Изучает интерфейсы руками и замечает детали, от которых зависит ощущение кадра, игры или сайта.</p><a class="action" href="#lab">Попробовать интерфейсы</a></div>
+<header><div class="wrap bar"><a class="brand" href="#">Рина</a><nav aria-label="Разделы"><a href="#frame">Кадр</a><a href="#about">Чаепитие</a></nav><button id="quiet" aria-pressed="false">Режим без движения</button></div></header>
+<main><section class="wrap hero"><div><p class="eyebrow">Интерактивный портрет дизайнера</p><h1>Рина.<br><em>Внимание<br><span class="keep">к&nbsp;деталям.</span></em></h1><p class="muted">Дизайнер коммерческих визуалов.</p><a class="action" href="#frame">Посмотреть кадр</a></div>
 <figure class="still-life">
   <div class="light-stage" id="light-stage" data-light="side" aria-hidden="true">
     <i class="shadow"></i><i class="saucer"></i><i class="handle"></i><i class="vessel"></i><i class="coffee"></i>
   </div>
   <figcaption class="light-caption">
-    <div><h2>Свет и фактура</h2><p id="light-description" aria-live="polite">Боковой свет показывает изгиб фарфора.</p></div>
+    <div><h2>Направление света</h2><p id="light-description" aria-live="polite">Боковой свет показывает изгиб фарфора.</p></div>
     <div class="row light-controls" role="group" aria-label="Освещение">
       <button type="button" data-light-mode="side" aria-pressed="true">Боковой</button>
       <button type="button" data-light-mode="front" aria-pressed="false">Прямой</button>
     </div>
-    <p class="muted hint">На компьютере можно направлять свет курсором.</p>
+    <p class="muted hint">Поведи курсором по чашке или выбери свет кнопкой.</p>
   </figcaption>
 </figure></section>
-<aside class="interlude" aria-label="Как Рина смотрит на интерфейс">
-  <div class="wrap interlude-inner"><p class="interlude-label" data-reveal>Когда объяснение слишком общее</p><p class="interlude-title" data-reveal>Хочется увидеть <em>сам экран.</em></p><p class="interlude-note" data-reveal>У словаря появился разбор адреса по частям. Одно нажатие показывает, за что отвечает выбранный фрагмент.</p></div>
-</aside>
-<section class="section" id="lab"><div class="wrap"><p class="eyebrow">Интерфейсы</p><h2>Понять на действии</h2><p class="muted">Два примера из её обсуждений интерфейсов. Выбери одну ветку и посмотри, что происходит после нажатия.</p>
-<div class="lab"><div class="branches" role="group" aria-label="Проекты"><button data-kind="url" style="--tone:#d9c3ff" aria-controls="panel">Словарь · разобрать адрес</button><button data-kind="game" style="--tone:#ffb7a3" aria-controls="panel">Чаепитие · проверить правило</button></div><div class="panel" id="panel" aria-labelledby="case-title"></div></div></div></section>
-<aside class="interlude warm" aria-label="Как Рина смотрит на кадр">
-  <div class="wrap interlude-inner"><p class="interlude-label" data-reveal>Когда меняется точка зрения</p><p class="interlude-title" data-reveal>Тот же предмет.<br><em>Видно другое.</em></p><p class="interlude-note" data-reveal>Ракурс решает, что человек заметит первым. Это можно проверить на кадре с едой.</p></div>
-</aside>
-<section class="section" id="about"><div class="wrap">
-<p class="eyebrow">О Рине</p><h2>Что Рина замечает</h2>
-<p class="muted">У одного кадра, предмета или места много свойств. Выбери, за каким из них проследить.</p>
-<div class="field-notes">
-<details open style="--tone:#ffb7a3"><summary>Кадр и материал</summary>
-<div class="note-body"><p>Фото и видео, ретушь, 3D для игр и оформление залов — разные места, где Рина работала с изображением. В коммерческих кадрах с едой она разбирает, что меняет ракурс, где нужен блеск и что даёт мягкий матовый материал.</p>
-<div class="angle-view">
-<div class="burger" id="burger" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div><div class="row" role="group" aria-label="Ракурс бургера"><button type="button" data-angle="front" aria-pressed="true">С уровня стола</button><button type="button" data-angle="top" aria-pressed="false">Сверху</button></div><p class="output" id="angle-caption" aria-live="polite">Виден силуэт и слои начинки. По ним считывается состав.</p></div>
-</div></div></details>
-<details style="--tone:#bae3c2"><summary>Звук, масштаб и ощущения</summary>
-<div class="note-body"><p>В «Чаепитии» Рина проверяла размер каждой чашки по соседним уровням. Два тихих звука она оценивала по-разному: удар стекла о лёд просила сделать слышнее, а шорох от скольжения убрать. В разговорах о восприятии она упоминала и синестезию.</p>
-<dl><div><dt>Столкновение</dt><dd>Звук помогает почувствовать материал и момент удара.</dd></div><div><dt>Выбор позиции</dt><dd>Положение и так видно на экране. Шорох добавлял лишний сигнал.</dd></div></dl></div></details>
-<details style="--tone:#d9c3ff"><summary>Устройство в руках</summary>
-<div class="note-body"><p>Рина примеряет интерфейс к руке, экрану и привычному жесту. На телефоне ей важно всё проверить тапом. На iPad она спрашивает, что реально изменится при работе с курсором, горячими клавишами или Apple Pencil.</p>
-<dl><div><dt>Рисование на iPad</dt><dd>Наклон и вращение пера она пыталась представить как конкретные движения руки, чтобы понять, какой след оставит кисть.</dd></div></dl></div></details>
-<details style="--tone:#f7d99d"><summary>Город, прогулка и любимые детали</summary>
-<div class="note-body"><p>В поездках Рина выбирает места, которые хочется рассматривать и фотографировать. В её ориентирах — венские улицы, черепичные крыши, готика и «пряничные домики». Для короткой поездки важны ещё кофейня, красивый маршрут и понятное время возвращения.</p>
-<p>Та же привычка задавать масштаб проявляется в быту: для прогулки ей удобнее цель в километрах, которую можно сравнить со знакомым маршрутом до магазина.</p></div></details>
-<details style="--tone:#b9daf5"><summary>Конкретика в словах</summary>
-<div class="note-body"><p>В переводе Рина проверяет, можно ли буквально представить действие. Если героиня сидит на спинке дивана, описание должно совпадать с тем, куда она физически может дотянуться. В задачах про дизайн действует тот же вопрос: «Где это видно на экране?»</p>
-<p>Явные состояния, промежуточные шаги и возможность открыть одну тему за раз — решения, которые опираются на эти наблюдения о Рине.</p></div></details>
-</div></div></section></main>
+<div class="interlude ribbon" aria-hidden="true"></div>
+<section id="frame" class="section"><div class="wrap spread">
+<div><p class="eyebrow">Коммерческая графика · этюд</p><h2>В границах<br><em>кадра.</em></h2><p class="muted">Один оттиск для трёх форматов. Выбери рамку и сдвинь грушу относительно надписи.</p>
+<div class="row" role="group" aria-label="Формат оттиска"><button data-format="wide" aria-pressed="true">Альбом</button><button data-format="square" aria-pressed="false">Квадрат</button><button data-format="tall" aria-pressed="false">Афиша</button></div>
+<label class="shift">Положение груши <input type="range" min="-35" max="35" value="0" id="offset"></label></div>
+<div class="press"><div class="print" data-format="wide" role="img" aria-label="Оттиск груши с надписью Осенний сбор">
+<span class="edition">БОТАНИЧЕСКАЯ СЕРИЯ</span>
+<svg class="pear" viewBox="0 0 180 240" aria-hidden="true"><defs><linearGradient id="ink" x2=".9" y2=".6"><stop stop-color="#f8c77f"/><stop offset=".55" stop-color="#d88f55"/><stop offset="1" stop-color="#9f4c46"/></linearGradient><pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#623632" opacity=".46"/></pattern><path id="fruit" d="M92 52C120 45 115 88 140 117C198 183 168 227 97 228C25 230 2 193 28 147C43 117 65 107 71 78Q77 52 92 52Z"/></defs><path d="M90 62Q87 39 107 17" fill="none" stroke="#473b33" stroke-width="6"/><path d="M94 43Q63 47 53 14Q85 15 94 43" fill="#514d34"/><use href="#fruit" fill="url(#ink)"/><use href="#fruit" fill="url(#grain)"/></svg>
+<strong>Осенний<br><i>сбор</i></strong></div></div></div></section>
+<section id="about" class="section tea"><div class="wrap spread">
+<div><p class="eyebrow">Чаепитие</p><h2>Две чашки.<br><em>Один ход.</em></h2><p class="muted">Соедини пару первого уровня.</p></div>
+<div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div></div></section><details class="wrap lab-door"><summary>Отдельный проект · лаборатория словаря</summary><section id="lab" class="section"><div class="spread">
+<div><p class="eyebrow">Лаборатория словаря</p><h2>Из чего<br>состоит <em>адрес?</em></h2><p class="muted">Измени запрос. Посмотри на адрес и выдачу.</p></div>
+<div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query" id="query-part">?q=таймер</button></div><div class="search-mock"><label for="demo-query">Поиск по словарю</label><input id="demo-query" value="таймер"><p id="demo-results" aria-live="polite"></p></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div></div></section>
+</details></main>
 <footer><div class="wrap">Рина · визуальный дизайн и интерфейсы</div></footer>
-<template id="url"><h3 id="case-title">Что меняется в адресе?</h3><p>Выбери часть адреса и посмотри, что видно на самом экране. Затем измени запрос.</p><div class="scene"><div class="row" role="group" aria-label="Части адреса"><button data-part="domain">slovar.example</button><button data-part="path">/terms</button><button data-part="query" id="query-part">?q=таймер</button></div><div class="search-mock"><label for="demo-query">Поиск по словарю</label><input id="demo-query" value="таймер"><p id="demo-results" aria-live="polite"></p></div><p class="output" aria-live="polite"></p><div class="row" role="group" aria-label="Точка зрения"><button data-view="user">Пользователь</button><button data-view="dev">Разработчик</button></div></div><details><summary>Что заметила Рина</summary><p>URL стало проще понять, когда каждую часть можно было нажать и увидеть её роль. Для других терминов словаря Рина тоже хотела показать, что разработчик меняет и что пользователь в итоге ощущает на сайте.</p></details></template>
-
-<template id="game"><h3 id="case-title">Что получится из двух чашек?</h3><p>На поле две чашки первого уровня. Соедини их.</p><div class="scene"><div class="tokens" aria-hidden="true"></div><button id="merge" class="action">Соединить чашки</button><p class="output" aria-live="polite"></p></div><details><summary>Что заметила Рина</summary><p>При проверке «Чаепития» из пары одинаковых чашек появились чашки сразу трёх уровней. Рина описала ожидаемое состояние до одной детали: на поле должна остаться одна чашка второго уровня.</p></details></template>
 <script>
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -189,43 +200,20 @@ const setup = {
     render();
   }
 };
-const branches = all('.branches button');
-function openCase(button) {
-  if (button.getAttribute('aria-pressed') === 'true') return;
-  setPressed(branches, button);
-  const kind = button.dataset.kind;
-  const panel = $('#panel');
-  panel.dataset.kind = kind;
-  panel.style.setProperty('--tone', button.style.getPropertyValue('--tone'));
-  const content = document.createElement('div');
-  content.className = 'swap';
-  content.append(document.getElementById(kind).content.cloneNode(true));
-  panel.replaceChildren(content);
-  setup[kind]($('.output'));
-}
-const angles = all('[data-angle]');
-angles.forEach(button => button.onclick = () => {
-  setPressed(angles, button);
-  const top = button.dataset.angle === 'top';
-  $('#burger').classList.toggle('top', top);
-  $('#angle-caption').textContent = top
-    ? 'Верхняя булочка закрывает начинку. Хорошо видны форма и поверхность.'
-    : 'Виден силуэт и слои начинки. По ним считывается состав.';
+const formats = all('button[data-format]');
+formats.forEach(button => button.onclick = () => {
+  setPressed(formats, button);
+  $('.print').dataset.format = button.dataset.format;
 });
-branches.forEach(button => button.onclick = () => openCase(button));
-openCase(branches[0]);
-if ('IntersectionObserver' in window) {
-  const reveals = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      reveals.unobserve(entry.target);
-    });
-  }, { threshold: 0.12 });
-  all('[data-reveal]').forEach(element => {
-    if (element.getBoundingClientRect().top < window.innerHeight) return;
-    element.classList.add('armed-reveal');
-    reveals.observe(element);
-  });
+$('#offset').oninput = event => $('.print').style.setProperty('--offset', event.target.value + '%');
+setup.url($('#lab .output'));
+setup.game($('#about .output'));
+const tea = $('.tea');
+function positionPair() {
+  const distance = Math.max(0, Math.min(1, tea.getBoundingClientRect().top / innerHeight));
+  tea.style.setProperty('--gap', (distance * 23 + 4) + '%');
 }
+addEventListener('scroll', positionPair, {passive:true});
+addEventListener('resize', positionPair);
+positionPair();
 </script></html>
